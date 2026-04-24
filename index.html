@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock Paper Scissors</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; background:#222; color:white;">
+
+<h2>Rock Paper Scissors</h2>
+
+<button onclick="play('rock')">Rock</button>
+<button onclick="play('paper')">Paper</button>
+<button onclick="play('scissors')">Scissors</button>
+
+<pre id="output"></pre>
+
+<script>
+function play(choice) {
+
+    const rock = ` Rock
+    _______
+---'   ____)
+      (_____)
+      (_____)
+      (____)
+---.__(___)
+`;
+
+    const paper = ` Paper
+    _______
+---'   ____)____
+          ______)
+          _______)
+         _______)
+---.__________)
+`;
+
+    const scissors = ` Scissors
+    _______
+---'   ____)____
+          ______)
+       __________)
+      (____)
+---.__(___)
+`;
+
+    const options = [rock, paper, scissors];
+
+    const output = Math.floor(Math.random() * 3);
+    let user = 0;
+
+    let userArt = "";
+    let machineArt = options[output];
+
+    if (choice === "rock") {
+        user = 0;
+        userArt = rock;
+    } else if (choice === "paper") {
+        user = 1;
+        userArt = paper;
+    } else if (choice === "scissors") {
+        user = 2;
+        userArt = scissors;
+    }
+
+    let result = "";
+
+    if (output === user) {
+        result = "It is a draw";
+    } else if (
+        (user === 0 && output === 2) ||
+        (user === 1 && output === 0) ||
+        (user === 2 && output === 1)
+    ) {
+        result = "You win!";
+    } else {
+        result = "You lose!";
+    }
+
+    document.getElementById("output").textContent =
+        "Your choice:\n" + userArt +
+        "\nMachine output:\n" + machineArt +
+        "\n\n" + result;
+}
+</script>
+
+</body>
+</html>
